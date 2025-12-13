@@ -14,6 +14,7 @@ public class Reservation {
 	
 	private static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 	
+	//construtor com verificação
 	public Reservation(Integer roomNumber, Date checkIn, Date checkOut) {
 		if (!checkOut.after(checkIn)) {
 			throw new DomainException("Check-out date must be after check in date");
@@ -38,12 +39,13 @@ public class Reservation {
 	public Date getCheckOut() {
 		return checkOut;
 	}
-
+	// transforma as datas em millisegundos para tratar
 	public long duration () {
 		long diff = checkOut.getTime() - checkIn.getTime();
 		return TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
 	}
 	
+	//verificação das datas
 	public void updateDate (Date checkIn, Date checOut) {
 		Date now = new Date();
 		if (checkIn.before(now) || checkOut.before(now)) {

@@ -14,6 +14,8 @@ public class Program {
 
 		Scanner sc = new Scanner(System.in);
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+		
+		//caminho ideal
 		try {
 			System.out.println("Room number: ");
 			int number = sc.nextInt();
@@ -34,6 +36,7 @@ public class Program {
 			reservation.updateDate(checkIn, checkOut);
 			System.out.println("Reservation: " + reservation);
 		}
+		//pegando as exceções
 		catch(ParseException e) {
 			System.out.println("invalid date format");
 		}
